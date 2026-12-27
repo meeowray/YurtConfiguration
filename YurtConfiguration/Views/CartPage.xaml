@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:YurtConfiguration.ViewModels"
+             xmlns:m="clr-namespace:YurtConfiguration.Models"
+             xmlns:conv="clr-namespace:YurtConfiguration.Converters"
+             x:Class="YurtConfiguration.Views.CartPage"
+             x:DataType="vm:CartViewModel"
+             x:Name="CartPageRoot"
+             Title="Cart">
+
+    <ContentPage.Resources>
+        <conv:HexToColorConverter x:Key="HexToColor" />
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="*,Auto" Padding="16">
+
+        <CollectionView ItemsSource="{Binding Orders}">
+            <CollectionView.EmptyView>
+                <Label Text="Your cart is empty. Build a yurt on the Build tab."
+                       HorizontalOptions="Center" VerticalOptions="Center"
+                       TextColor="Gray" Margin="0,40,0,0" />
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="m:YurtOrder">
+                    <Border Margin="0,0,0,10" Padding="12"
+                            StrokeShape="RoundRectangle 12" Stroke="LightGray">
+                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto" RowSpacing="4">
+
+                            <Label Text="{Binding Title}" FontSize="18" FontAttributes="Bold" />
+                            <Label Grid.Row="1" Text="{Binding PackageName}" TextColor="Gray" />
+
+                            <HorizontalStackLayout Grid.Row="2" Spacing="6" VerticalOptions="Center">
+                                <BoxView WidthRequest="18" HeightRequest="18" CornerRadius="9"
+                                         Color="{Binding ZhabykBashColorHex, Converter={StaticResource HexToColor}}" />
+                                <BoxView WidthRequest="18" HeightRequest="18" CornerRadius="9"
+                                         Color="{Binding PatternColorHex, Converter={StaticResource HexToColor}}" />
+                                <BoxView WidthRequest="18" HeightRequest="18" CornerRadius="9"
+                                         Color="{Binding FrameColorHex, Converter={StaticResource HexToColor}}" />
+                            </HorizontalStackLayout>
+
+                            <Label Grid.Column="1" Text="{Binding TotalPrice, StringFormat='${0:N0}'}"
+                                   FontSize="18" FontAttributes="Bold" HorizontalOptions="End" />
+
+                            <HorizontalStackLayout Grid.Column="1" Grid.Row="2" Spacing="6" HorizontalOptions="End">
+                                <Button Text="Edit" Padding="12,4"
+                                        x:DataType="{x:Null}"
+                                        Command="{Binding Source={x:Reference CartPageRoot}, Path=BindingContext.OpenCommand}"
+                                        CommandParameter="{Binding .}" />
+                                <Button Text="Delete" BackgroundColor="#C62828" TextColor="White" Padding="12,4"
+                                        x:DataType="{x:Null}"
+                                        Command="{Binding Source={x:Reference CartPageRoot}, Path=BindingContext.DeleteCommand}"
+                                        CommandParameter="{Binding .}" />
+                            </HorizontalStackLayout>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Label Grid.Row="1" Text="{Binding Total, StringFormat='Total: ${0:N0}'}"
+               FontSize="22" FontAttributes="Bold" HorizontalOptions="Center" Margin="0,10" />
+    </Grid>
+</ContentPage>

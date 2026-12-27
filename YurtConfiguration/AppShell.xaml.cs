@@ -1,0 +1,11 @@
+﻿namespace YurtConfiguration
+{
+    public partial class AppShell : Shell
+    {
+        public AppShell()
+        {
+            InitializeComponent();
+            Routing.RegisterRoute("OrderDetailsPage", typeof(Views.OrderDetailsPage));
+        }
+    }
+}

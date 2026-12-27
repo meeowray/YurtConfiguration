@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:YurtConfiguration.ViewModels"
+             xmlns:m="clr-namespace:YurtConfiguration.Models"
+             xmlns:conv="clr-namespace:YurtConfiguration.Converters"
+             x:Class="YurtConfiguration.Views.ConstructorPage"
+             x:DataType="vm:ConstructorViewModel"
+             Title="Build your yurt">
+
+    <ContentPage.Resources>
+        <conv:HexToColorConverter x:Key="HexToColor" />
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+
+            <!-- ===== Превью выбора ===== -->
+            <Border Padding="14" StrokeShape="RoundRectangle 12" Stroke="LightGray">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="{Binding SelectedSize.DisplayName}" FontSize="20" FontAttributes="Bold" />
+
+                    <HorizontalStackLayout Spacing="8">
+                        <BoxView WidthRequest="22" HeightRequest="22" CornerRadius="11"
+                                 Color="{Binding SelectedZhabykBashColor.Hex, Converter={StaticResource HexToColor}}" />
+                        <Label Text="{Binding SelectedZhabykBashColor.Name, StringFormat='Zhabyk bash + fringe: {0}'}"
+                               VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+
+                    <HorizontalStackLayout Spacing="8">
+                        <BoxView WidthRequest="22" HeightRequest="22" CornerRadius="11"
+                                 Color="{Binding SelectedPatternColor.Hex, Converter={StaticResource HexToColor}}" />
+                        <Label Text="{Binding SelectedPatternColor.Name, StringFormat='Chiy pattern: {0}'}"
+                               VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+
+                    <HorizontalStackLayout Spacing="8">
+                        <BoxView WidthRequest="22" HeightRequest="22" CornerRadius="11"
+                                 Color="{Binding SelectedFrameColor.Hex, Converter={StaticResource HexToColor}}" />
+                        <Label Text="{Binding SelectedFrameColor.Name, StringFormat='Frame: {0}'}"
+                               VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- ===== Размер ===== -->
+            <Label Text="Size" FontAttributes="Bold" FontSize="16" />
+            <Picker ItemsSource="{Binding Sizes}" SelectedItem="{Binding SelectedSize}" />
+            <Label Text="{Binding SelectedSize.Description}" FontSize="13" TextColor="Gray" />
+
+            <!-- ===== Комплектация ===== -->
+            <Label Text="Package" FontAttributes="Bold" FontSize="16" />
+            <Picker ItemsSource="{Binding Packages}" SelectedItem="{Binding SelectedPackage}" />
+            <Label Text="{Binding SelectedPackage.Description}" FontSize="13" TextColor="Gray" />
+
+            <!-- ===== Цвет жабык баша ===== -->
+            <Label Text="Zhabyk bash color (also tunduk band and fringe)" FontAttributes="Bold" FontSize="16" />
+            <Label FontSize="13" TextColor="Gray"
+       Text="Zhabyk bash is the decorative felt band around the roof edge and the crown (tunduk). Its fringe (chachy) hangs down and always has the same color." />
+            <CollectionView ItemsSource="{Binding ZhabykBashColors}"
+                            SelectionMode="Single"
+                            SelectedItem="{Binding SelectedZhabykBashColor}"
+                            HeightRequest="60">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Horizontal" ItemSpacing="6" />
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="m:ColorOption">
+                        <Grid Padding="5">
+                            <BoxView WidthRequest="44" HeightRequest="44" CornerRadius="22"
+                                     Color="{Binding Hex, Converter={StaticResource HexToColor}}" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <!-- ===== Цвет узора ===== -->
+            <Label Text="Chiy pattern color" FontAttributes="Bold" FontSize="16" />
+            <Label FontSize="13" TextColor="Gray"
+       Text="Chiy is the reed mat that wraps the walls. A large wool ornament is woven into it, and you choose the color of that ornament." />
+            <CollectionView ItemsSource="{Binding PatternColors}"
+                            SelectionMode="Single"
+                            SelectedItem="{Binding SelectedPatternColor}"
+                            HeightRequest="60">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Horizontal" ItemSpacing="6" />
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="m:ColorOption">
+                        <Grid Padding="5">
+                            <BoxView WidthRequest="44" HeightRequest="44" CornerRadius="22"
+                                     Color="{Binding Hex, Converter={StaticResource HexToColor}}" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <!-- ===== Цвет каркаса ===== -->
+            <Label Text="Frame color" FontAttributes="Bold" FontSize="16" />
+            <Label FontSize="13" TextColor="Gray"
+       Text="The wooden skeleton: walls (kerege), roof poles (uuk), crown (tunduk) and door. Classic red is traditional; natural milky and golden honey tones are popular now." />
+            <CollectionView ItemsSource="{Binding FrameColors}"
+                            SelectionMode="Single"
+                            SelectedItem="{Binding SelectedFrameColor}"
+                            HeightRequest="60">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Horizontal" ItemSpacing="6" />
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="m:ColorOption">
+                        <Grid Padding="5">
+                            <BoxView WidthRequest="44" HeightRequest="44" CornerRadius="22"
+                                     Color="{Binding Hex, Converter={StaticResource HexToColor}}" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <!-- ===== Цена и кнопка ===== -->
+            <Label Text="{Binding Price, StringFormat='Price: ${0:N0}'}"
+                   FontSize="24" FontAttributes="Bold" HorizontalOptions="Center" Margin="0,10,0,0" />
+            <Button Text="Add to cart" Command="{Binding AddToCartCommand}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

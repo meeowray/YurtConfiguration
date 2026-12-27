@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:YurtConfiguration.ViewModels"
+             xmlns:conv="clr-namespace:YurtConfiguration.Converters"
+             x:Class="YurtConfiguration.Views.OrderDetailsPage"
+             x:DataType="vm:OrderDetailsViewModel"
+             Title="Order details">
+
+    <ContentPage.Resources>
+        <conv:HexToColorConverter x:Key="HexToColor" />
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="10">
+
+            <Label Text="Yurt" FontSize="18" FontAttributes="Bold" />
+
+            <Label Text="Size" />
+            <Picker ItemsSource="{Binding Sizes}" SelectedItem="{Binding SelectedSize}" />
+
+            <Label Text="Package" />
+            <Picker ItemsSource="{Binding Packages}" SelectedItem="{Binding SelectedPackage}" />
+
+            <Label Text="Zhabyk bash color" />
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                <Picker ItemsSource="{Binding ZhabykBashColors}" SelectedItem="{Binding SelectedZhabykBashColor}" />
+                <BoxView Grid.Column="1" WidthRequest="28" HeightRequest="28" CornerRadius="14"
+                         Color="{Binding SelectedZhabykBashColor.Hex, Converter={StaticResource HexToColor}}" />
+            </Grid>
+
+            <Label Text="Chiy pattern color" />
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                <Picker ItemsSource="{Binding PatternColors}" SelectedItem="{Binding SelectedPatternColor}" />
+                <BoxView Grid.Column="1" WidthRequest="28" HeightRequest="28" CornerRadius="14"
+                         Color="{Binding SelectedPatternColor.Hex, Converter={StaticResource HexToColor}}" />
+            </Grid>
+
+            <Label Text="Frame color" />
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                <Picker ItemsSource="{Binding FrameColors}" SelectedItem="{Binding SelectedFrameColor}" />
+                <BoxView Grid.Column="1" WidthRequest="28" HeightRequest="28" CornerRadius="14"
+                         Color="{Binding SelectedFrameColor.Hex, Converter={StaticResource HexToColor}}" />
+            </Grid>
+
+            <Label Text="{Binding Price, StringFormat='Yurt price: ${0:N0}'}"
+                   FontSize="18" FontAttributes="Bold" />
+
+            <Label Text="Your contact details" FontSize="18" FontAttributes="Bold" Margin="0,10,0,0" />
+            <Entry Placeholder="Your name" Text="{Binding CustomerName}" />
+            <Entry Placeholder="Phone, WhatsApp or email" Text="{Binding CustomerContact}" />
+            <Editor Placeholder="Comment (wishes, questions)" Text="{Binding Comment}"
+                    AutoSize="TextChanges" MinimumHeightRequest="80" />
+
+            <Label Text="Delivery" FontSize="18" FontAttributes="Bold" Margin="0,10,0,0" />
+            <Label Text="{Binding DeliveryInfo}" TextColor="Gray" />
+            <Button Text="Use my location for delivery" Command="{Binding SetDeliveryLocationCommand}" />
+            <Button Text="Show delivery place on map" Command="{Binding ShowOnMapCommand}" />
+
+            <Button Text="Send order to the workshop" Command="{Binding SendOrderCommand}"
+        BackgroundColor="#2E7D32" TextColor="White" Margin="0,10,0,0" />
+
+            <Button Text="Save changes" Command="{Binding SaveCommand}" Margin="0,10,0,0" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
